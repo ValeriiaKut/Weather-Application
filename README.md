@@ -1,16 +1,60 @@
-# React + Vite
+# Mykolyna Pogoda
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A weather web app for cities in Poland. It shows current conditions, a five-day forecast, and lets you save favorite cities.
 
-Currently, two official plugins are available:
+The interface is in Polish. Data comes from [OpenWeatherMap](https://openweathermap.org/).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+- Current weather for Warsaw, Kraków, Gdańsk, Wrocław, Katowice, and Łódź
+- City search by name
+- Detail card: temperature, conditions, wind, wind direction, and cloud cover
+- Five-day forecast with animated icons
+- Unit switcher: °C and °F
+- Favorite cities
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Stack
 
-## Expanding the ESLint configuration
+- React 19 and Vite
+- React Router
+- Redux Toolkit
+- Tailwind CSS
+- Lottie (weather icons)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Getting started
+
+You need [Node.js](https://nodejs.org/) 18 or newer and a free [OpenWeatherMap](https://openweathermap.org/api) API key.
+npm install
+Create a .env file in the project root:
+VITE_WEATHER_API_KEY=your_key
+npm run dev
+The app opens at the address Vite prints (usually http://localhost:5173).
+
+## Scripts
+
+| Command | What it does |
+| --- | --- |
+| npm run dev | Development server |
+| npm run build | Production build |
+| npm run preview | Preview the production build |
+| npm run lint | Run ESLint |
+
+## Pages
+
+| Path | Page |
+| --- | --- |
+| / | City list and search |
+| /miasto/:cityId | City details and forecast |
+| /ulubione | Favorite cities |
+
+## Project structure
+src/
+  api/            OpenWeatherMap requests
+  components/     cards, details, unit switcher
+  pages/          home, city details, favorites
+  store/          Redux: temperature unit and favorites
+  utils/          temperature conversion
+
+## Views
+<img width="1280" height="616" alt="telegram-cloud-photo-size-2-5226935325215629410-y" src="https://github.com/user-attachments/assets/c2114327-4992-44dd-b329-4a71adb59d7c" />
+
